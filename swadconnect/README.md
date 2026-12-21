@@ -1,9 +1,10 @@
 # SwadConnect
 
-Food delivery platform in one repository: an admin console, a restaurant partner app, a rider app, and the backend they will share.
+Food delivery platform in one repository: a customer app, an admin console, a restaurant partner app, a rider app, and the backend they will share.
 
 | App | Folder | Dev URL | Who uses it |
 | --- | --- | --- | --- |
+| Customer | `apps/customer` | http://localhost:5184 | People ordering food |
 | Admin console | `apps/admin` | http://localhost:5181 | Operations, support and finance staff |
 | Partner | `apps/partner` | http://localhost:5182 | Restaurant owners and their staff |
 | Rider | `apps/rider` | http://localhost:5183 | Delivery partners |
@@ -25,12 +26,15 @@ swadconnect/
 │   │       ├── store/         # Zustand store: state + actions, selectors
 │   │       └── types.ts
 │   ├── partner/               # Restaurant partner app (same layout, plus pages/menu/ for the dish form and CSV import)
-│   └── rider/                 # Rider app (same layout)
+│   ├── rider/                 # Rider app (same layout)
+│   └── customer/              # Customer app: home, kitchen menu, cart/checkout, live tracking, orders, account
+│       └── src/data/          #   catalog.ts (kitchens + menus), content.ts (cravings, coupons, fees), images.ts
 ├── packages/
 │   ├── ui/                    # @swad/ui: theme.css (dark/light, orange accent) + shared components
 │   │                          #   TopBar, Modal, Toast, Badge, Switch, StatCard, ChipTabs, Faq, Field, SignedOut
 │   └── shared/                # @swad/shared: formatters (₹, time ago), pricing rules, shared types, API client
 ├── backend/                   # FastAPI skeleton (see backend/README.md)
+├── docs/customer-feature-analysis.md   # Market comparison and customer backlog
 ├── docker-compose.yml         # Postgres (+ API) for local development
 └── .github/workflows/ci.yml   # Typecheck + build frontends, run backend tests
 ```
@@ -41,8 +45,9 @@ Requirements: Node 20+, and Python 3.11+ for the backend.
 
 ```bash
 npm install            # installs all apps and packages (npm workspaces)
-npm run dev            # starts admin, partner and rider together
+npm run dev            # starts all four apps together
 # or one at a time
+npm run dev:customer
 npm run dev:admin
 npm run dev:partner
 npm run dev:rider
@@ -64,9 +69,17 @@ page component  →  store action (store/use*Store.ts)  →  today: updates demo
 - To move a screen to the real API: implement the backend endpoint, then change the store action to `await` the service call and put the response into state. Add React Query later if you want caching and refetching.
 - Prototype-only pieces are marked: demo controls on Home / Overview / Orders, `data/seed.ts`, "Demo: verify all", and the customer code shown on the rider card (the server must verify that code; the rider app should never receive it).
 
+## Customer app notes
+
+- Sample food photos load from Unsplash (free licence). Swap the URLs in `apps/customer/src/data/images.ts` for your own CDN; a styled placeholder shows if an image fails.
+- Fonts: Oswald (hero), Fraunces (section titles), Plus Jakarta Sans (body), from Google Fonts.
+- English, Hindi and Telugu are wired for the most visible strings in `src/lib/i18n.ts`.
+- Order tracking runs on a 90-second demo clock. The 4-digit delivery code it shows is the same code the rider app asks for at handover.
+- See `docs/customer-feature-analysis.md` for what competitors offer and the backlog.
+
 ## Shared design
 
-All three apps import `@swad/ui/theme.css` and the shared components, so a colour or component change applies everywhere. Each app only sets its page width and base font size in `src/index.css`.
+All four apps import `@swad/ui/theme.css` and the shared components, so a colour or component change applies everywhere. Each app only sets its page width and base font size in `src/index.css`.
 
 ## Pushing to Git
 

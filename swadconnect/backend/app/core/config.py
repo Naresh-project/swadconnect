@@ -15,6 +15,7 @@ class Settings(BaseSettings):
         "http://localhost:5181",  # admin
         "http://localhost:5182",  # partner
         "http://localhost:5183",  # rider
+        "http://localhost:5184",  # customer
     ]
 
 
