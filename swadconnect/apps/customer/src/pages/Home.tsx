@@ -51,17 +51,17 @@ export default function Home() {
   return (
     <>
       <section className="hero" style={{ backgroundImage: `url(${img('biryaniBowl', 1600)})` }}>
-        <button className="pillbtn" onClick={() => setLoc(true)} style={{ background: 'rgba(20,16,14,.6)', color: '#f5efe6', borderColor: 'rgba(255,255,255,.2)' }}>
+        {/* <button className="pillbtn" onClick={() => setLoc(true)} style={{ background: 'rgba(20,16,14,.6)', color: '#f5efe6', borderColor: 'rgba(255,255,255,.2)' }}>
           <Icon name="pin" style={{ color: 'var(--acc)' }} /> {s.city} <Icon name="chevron" size={14} />
-        </button>
-        <div className="eyebrow" style={{ marginTop: 40 }}>
+        </button> */}
+        <div className="eyebrow">
           {t('namaste')}, {s.city}
         </div>
-        <h1>
+        <h2>
           {t('hero1')}
           <br />
           {t('hero2')}
-        </h1>
+        </h2>
         <p className="lead">{t('heroSub', { n: inCity.length, city: s.city })}</p>
         <div className="seg" style={{ marginTop: 24 }}>
           <span className="stat">
@@ -125,7 +125,7 @@ export default function Home() {
       {pastRestaurants.length > 0 && (
         <section className="section">
           <div className="eyebrow">Order again</div>
-          <h2 className="big">Your usuals</h2>
+          <h3 className="big">Your usuals</h3>
           <div className="mini-rail" style={{ marginTop: 16 }}>
             {pastRestaurants.map((r) => r && <MiniCard key={r.id} r={r} note="Reorder in one tap from Orders" />)}
           </div>
@@ -136,7 +136,7 @@ export default function Home() {
         <div className="head" style={{ alignItems: 'flex-end' }}>
           <div>
             <div className="eyebrow">Explore by craving</div>
-            <h2 className="big">{t('craving')}</h2>
+            <h3 className="big">{t('craving')}</h3>
             <p className="lead">Biryani, dosa, chaat, thali and more — from kitchens near you</p>
           </div>
           <button className="pillbtn" onClick={() => pickCraving(null)}>
@@ -202,7 +202,7 @@ export default function Home() {
       {protein.length > 0 && (
         <section className="section">
           <div className="eyebrow">Eat right</div>
-          <h2 className="big">High-protein picks</h2>
+          <h3 className="big">High-protein picks</h3>
           <p className="lead">25 g or more protein per serving, with calories shown up front</p>
           <div className="mini-rail" style={{ marginTop: 18 }}>
             {protein.map(({ d, r }) => (
@@ -231,7 +231,7 @@ export default function Home() {
       {budget.length > 0 && (
         <section className="section">
           <div className="eyebrow">Pocket friendly</div>
-          <h2 className="big">Meals under ₹199</h2>
+          <h3 className="big">Meals under ₹199</h3>
           <div className="mini-rail" style={{ marginTop: 18 }}>
             {budget.map(({ d, r }) => (
               <Link key={d.id} to={`/r/${r.id}#${d.id}`} className="mini">
@@ -254,7 +254,7 @@ export default function Home() {
 
       <section className="section" id="kitchens">
         <div className="eyebrow">Kitchens</div>
-        <h2 className="big">{f.craving ? `${f.craving.replace(/\b\w/g, (c) => c.toUpperCase())} in ${s.city}` : `Popular in ${s.city}`}</h2>
+        <h3 className="big">{f.craving ? `${f.craving.replace(/\b\w/g, (c) => c.toUpperCase())} in ${s.city}` : `Popular in ${s.city}`}</h3>
         <p className="lead">
           {kitchens.length} kitchen{kitchens.length === 1 ? '' : 's'} delivering to {s.city}
         </p>
@@ -292,7 +292,9 @@ export default function Home() {
           </select>
         </div>
         {kitchens.length ? (
-          kitchens.map((r) => <RestaurantCard key={r.id} r={r} />)
+          <div className="rcard-grid">
+            {kitchens.map((r) => <RestaurantCard key={r.id} r={r} />)}
+          </div>
         ) : (
           <Empty>
             No kitchens match these filters.{' '}

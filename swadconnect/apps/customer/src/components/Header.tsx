@@ -45,9 +45,9 @@ export function Header() {
   return (
     <header className="hdr">
       <Link to="/" className="logo" aria-label="SwadConnect home">
-        <i>
+        {/* <i>
           <Icon name="flame" size={22} />
-        </i>
+        </i> */}
         <span>
           Swad<b>Connect</b>
         </span>

@@ -89,7 +89,13 @@ export default function Search() {
             ]}
           />
           {tab === 'kitchens' ? (
-            kitchens.length ? kitchens.map((r) => <RestaurantCard key={r.id} r={r} />) : <Empty>No kitchens in {s.city} match “{q}”.</Empty>
+            kitchens.length ? (
+              <div className="rcard-grid">
+                {kitchens.map((r) => <RestaurantCard key={r.id} r={r} />)}
+              </div>
+            ) : (
+              <Empty>No kitchens in {s.city} match “{q}”.</Empty>
+            )
           ) : dishes.length ? (
             <div className="grid4" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
               {dishes.map(({ d, r }) => (

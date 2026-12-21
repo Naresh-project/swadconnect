@@ -32,7 +32,7 @@ main { margin-top: 0; }
 
 /* Header */
 .hdr { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: 14px; padding: 14px 28px; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--display); font-size: 26px; letter-spacing: .02em; text-transform: uppercase; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--display); font-size: 26px; letter-spacing: .02em;}
 .logo b { color: var(--acc); font-weight: 600; }
 .logo i { width: 40px; height: 40px; border-radius: 12px; background: var(--acc); color: var(--onacc); display: grid; place-items: center; }
 .pillbtn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); background: var(--panel); color: var(--ink); font: inherit; font-weight: 700; border-radius: 999px; padding: 9px 16px; cursor: pointer; text-decoration: none; position: relative; }
@@ -49,12 +49,13 @@ main { margin-top: 0; }
 @media (max-width: 900px) { .hdr .hide-sm { display: none; } .hdr { padding: 12px 14px; } .wrap { padding: 0 14px 40px; } }
 
 /* Hero */
-.hero { position: relative; margin: 0 -28px; padding: 70px 56px 150px; min-height: 620px; background-size: cover; background-position: center; overflow: hidden; }
+.hero { position: relative; margin: 0 -28px; padding: 70px 56px 150px; min-height: 500px; background-size: cover; background-position: center; overflow: hidden; }
 .hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12,10,9,.96) 0%, rgba(12,10,9,.78) 45%, rgba(12,10,9,.35) 100%), linear-gradient(0deg, var(--bg) 0%, transparent 35%); }
 .hero > * { position: relative; }
 .hero, .hero .m { color: #f5efe6; }
 .eyebrow { font-size: 14px; font-weight: 800; letter-spacing: .28em; text-transform: uppercase; color: var(--acc); }
 .hero h1 { font-family: var(--display); font-weight: 600; text-transform: uppercase; font-size: clamp(44px, 6vw, 72px); line-height: 1.02; letter-spacing: -.01em; margin: 18px 0; max-width: 680px; }
+.hero h2 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(44px, 4vw, 72px); line-height: 1.02; letter-spacing: -.01em; margin: 18px 0; max-width: 800px; }
 .hero p.lead { max-width: 600px; font-size: 18px; line-height: 1.65; color: #d9d0c5; }
 .stat { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,.18); background: rgba(20,16,14,.55); border-radius: 999px; padding: 9px 16px; font-weight: 700; }
 .searchcard { position: relative; margin: -110px 0 0; background: var(--panel); border: 1px solid var(--line); border-radius: 28px; padding: 26px 30px; }
@@ -71,8 +72,8 @@ main { margin-top: 0; }
 
 /* Cravings rail */
 .rail { display: flex; gap: 18px; overflow-x: auto; padding: 14px 4px 18px; scroll-snap-type: x mandatory; }
-.crave { flex: none; width: 168px; height: 168px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--acc) 45%, transparent); background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--acc) 16%, var(--panel)) 0%, var(--panel) 70%); box-shadow: 0 0 24px color-mix(in srgb, var(--acc) 18%, transparent); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; cursor: pointer; color: var(--ink); font: inherit; font-weight: 800; scroll-snap-align: start; }
-.crave img, .crave .ph { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
+.crave { flex: none; width: 140px; height: 140px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--acc) 45%, transparent); background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--acc) 16%, var(--panel)) 0%, var(--panel) 70%); box-shadow: 0 0 24px color-mix(in srgb, var(--acc) 18%, transparent); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; cursor: pointer; color: var(--ink); font: inherit; font-weight: 800; scroll-snap-align: start; }
+.crave img, .crave .ph { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; }
 .crave.on { border-color: var(--acc); box-shadow: 0 0 0 3px var(--acc); }
 
 /* Promo strip */
@@ -91,11 +92,13 @@ main { margin-top: 0; }
 .filters select { width: auto; margin-left: auto; border-radius: 999px; padding: 12px 22px; background: var(--panel); font-weight: 700; }
 
 /* Restaurant card (wide) */
+.rcard-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.rcard-grid .rcard { margin-bottom: 0; }
 .rcard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border: 1px solid var(--line); border-radius: 30px; overflow: hidden; background: var(--panel); margin-bottom: 22px; text-decoration: none; color: inherit; transition: transform .15s, border-color .15s; }
 .rcard:hover { border-color: var(--line2); transform: translateY(-2px); }
-.rcard .pic { position: relative; min-height: 300px; }
+.rcard .pic { position: relative; min-height: 250px; }
 .rcard .pic img, .rcard .pic .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.rcard .body { padding: 34px 44px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.rcard .body { padding: 25px 25px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
 .rcard h3 { font-size: 32px; margin: 0; letter-spacing: -.01em; }
 .offer { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; background: var(--acc); color: var(--onacc); font-weight: 800; border-radius: 999px; padding: 9px 18px; letter-spacing: .02em; }
 .rating { position: absolute; top: 18px; right: 18px; background: rgba(15,12,10,.88); color: #fff; border-radius: 999px; padding: 8px 16px; font-weight: 800; display: flex; gap: 6px; align-items: center; }
@@ -103,12 +106,13 @@ main { margin-top: 0; }
 .tag { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); background: var(--panel2); border-radius: 999px; padding: 8px 14px; font-weight: 700; font-size: 14px; }
 .heart { position: absolute; top: 18px; left: 18px; width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(15,12,10,.75); color: #fff; display: grid; place-items: center; cursor: pointer; }
 .heart.on { color: var(--acc); }
+@media (max-width: 700px) { .rcard-grid { grid-template-columns: 1fr; } }
 @media (max-width: 800px) { .rcard { grid-template-columns: 1fr; } .rcard .pic { min-height: 220px; } .rcard .body { padding: 22px; } .rcard h3 { font-size: 24px; } }
 
 /* Compact cards (rails) */
 .mini-rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 300px); gap: 16px; overflow-x: auto; padding-bottom: 8px; }
 .mini { border: 1px solid var(--line); border-radius: 20px; background: var(--panel); overflow: hidden; text-decoration: none; color: inherit; display: flex; flex-direction: column; }
-.mini .pic { position: relative; height: 150px; }
+.mini .pic { position: relative; height: 120px; }
 .mini .pic img, .mini .pic .ph { width: 100%; height: 100%; object-fit: cover; }
 .mini .b { padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 
